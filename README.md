@@ -4,6 +4,8 @@
 
 A Python client for [Ghost](https://ghost.org/docs/)
 
+> See [Supported versions](#ghost-versions) for compatibility.
+
 ![Cov](./assets/cov.svg)
 ![GitHub tag](https://img.shields.io/github/v/tag/milnomada/ghost-cli)
 
@@ -103,8 +105,23 @@ deleted = cli.delete_post(post.id)
 print(f"deleted: {deleted}")
 ```
 
+
+## Test
+
+Use the pytest commands:
+```
+pytest
+```
+
+In order to test `ghost-cli` against your ghost instance, load `GHOST_URL` and `GHOST_KEY` (*custom integration admin key*) into your environment,
+and run the integration tests using the command:
+```
+pytest -m integration
+```
+
 ## Ghost Versions
 
 Ghost-cli is compatible with the latest Ghost versions:
-- [Version 4.x](https://github.com/TryGhost/Ghost/releases)
+- ~~[Version 4.x](https://github.com/TryGhost/Ghost/releases)~~ *It may work with these older versions, not tested*
 - [Version 5.x](https://github.com/TryGhost/Ghost/releases)
+- [Version 6.x](https://github.com/TryGhost/Ghost/releases)
