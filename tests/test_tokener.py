@@ -31,7 +31,6 @@ class TestTokener(unittest.TestCase):
             token = t.generate(expire=10)
             print(token)
 
-
     def test_tokener_raises_value_error(self):
         with self.assertRaises(ValueError):
             t = Tokener(key="a034f3-bcf8a7")

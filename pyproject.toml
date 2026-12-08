@@ -7,7 +7,7 @@ readme = "README.md"
 packages = [{include = "ghost_cli"}]
 
 [tool.poetry.dependencies]
-python = "^3.6.8"
+python = "^3.10"
 pyjwt = "2.4.0"
 requests = "2.22.0"
 python-slugify = "6.0.0"
@@ -16,6 +16,13 @@ pytest = "7.0.1"
 pytest-mock = "3.6.1"
 coverage-badge = "^1.1.0"
 
+[tool.poetry.group.dev.dependencies]
+setuptools = "<81"
+
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+markers = ["integration: tests that call a live Ghost server"]
+addopts = "-m 'not integration'"
