@@ -25,6 +25,9 @@ class Tokener(object):
             raise RuntimeError("Missing environment configuration")
 
         key_id, secret = key.split(":")
+        if not key_id or not secret:
+            raise ValueError("Malformed auth key")
+
         self.id = key_id
         self.secret = secret
         logger.debug("token generated id: {}".format(key_id))
