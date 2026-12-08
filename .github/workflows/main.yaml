@@ -19,7 +19,7 @@ jobs:
         default-version: '0.1.0'
         create-release: false
         prerelease: ''
-        incremented-value: patch
+        incremented-value: minor
     - name: Checkout Repository
       uses: actions/checkout@v2
       with:
